@@ -1,0 +1,39 @@
+{
+  "enable": {
+    "description": "启用插件",
+    "type": "bool",
+    "hint": "总开关，关掉之后不缓存请求也不拦任何消息。",
+    "default": true
+  },
+  "action": {
+    "description": "命中复读后怎么处理",
+    "type": "string",
+    "options": ["retry", "block", "log"],
+    "hint": "retry=让它重新生成一次，还一样就不发；block=直接丢掉这条不发；log=只记日志照常发。想先观察误判就先选 log。",
+    "default": "retry"
+  },
+  "lookback": {
+    "description": "比对最近几条回复",
+    "type": "int",
+    "hint": "1 表示只跟紧挨着的上一条比，2 表示跟最近两条比。数值越大拦得越狠，也越容易误伤。",
+    "default": 1
+  },
+  "min_chars": {
+    "description": "最短比对长度（字符）",
+    "type": "int",
+    "hint": "太短的回复（比如「嗯」「好」）本来就会重复，这里设个下限跳过不管，默认 8。",
+    "default": 8
+  },
+  "retry_timeout": {
+    "description": "重生成超时（秒）",
+    "type": "int",
+    "hint": "重生成最多等这么久，超时就直接丢弃不发，避免一直卡住。",
+    "default": 30
+  },
+  "retry_hint": {
+    "description": "重生成时的附加提示词",
+    "type": "text",
+    "hint": "重生成时拼在系统提示词后面的这句，用来提醒它别再说一样的话。留空则用内置的默认提示。",
+    "default": "（系统提示：你刚才这条回复和上一次说的一模一样，读起来像复读机。这次请换一种说法，不要再重复上一句，可以换个角度、换个语气或者多问一句。）"
+  }
+}

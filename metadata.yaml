@@ -1,0 +1,14 @@
+name: astrbot_plugin_repeat_guard
+display_name: 复读闸
+short_desc: 发送前拦下和上一条一模一样的回复，可重生成或丢弃
+desc: 模型偶尔会把上一条回复原封不动再抄一遍。这道闸在发送前逐字比对，命中后按配置处理——让它重新生成一次、直接把这条丢掉不发，或者只记日志放行。按会话隔离，只管纯文本回复，带图片/@/语音的消息不插手。
+version: 1.0.0
+author: 夕小柠
+repo: https://github.com/hex530/astrbot_plugin_repeat_guard
+support_platforms:
+  - aiocqhttp
+  - telegram
+  - discord
+  - lark
+  - slack
+contact: QQ 123456789 / 插件群 720440381
